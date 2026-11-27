@@ -2346,3 +2346,61 @@ body.welcome-loading { overflow: hidden; }
 .visitor-review-preview p{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}
 @media(max-width:420px){.review-face-choices{gap:7px}.review-face-choice{padding:8px 4px}.review-face-choice span{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.review-face-choice.is-selected img{animation:none}}
+
+
+/* Community reviews: cards flow horizontally and wrap into new rows. */
+#reviews .community-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 16px;
+  width: 100%;
+}
+#reviews .community-review-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 16px;
+}
+#reviews .community-review-card .review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#reviews .community-review-card .community-review-name {
+  overflow-wrap: anywhere;
+}
+#reviews .community-review-card p {
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#reviews .community-review-card .review-card-footer {
+  margin-top: auto;
+}
+@media (min-width: 441px) and (max-width: 800px) {
+  #reviews .community-reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  #reviews .community-reviews-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Smooth community-review arrival and grid movement when a visitor submits a review. */
+#reviews .community-review-card {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+#reviews .community-review-card:focus-within {
+  outline: 1px solid #e1a4f9;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #reviews .community-review-card { will-change: auto; }
+}
